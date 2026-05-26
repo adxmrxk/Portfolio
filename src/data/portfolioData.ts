@@ -1,3 +1,5 @@
+export type ProjectDomain = 'cloud' | 'data' | 'ai-ml';
+
 export interface Project {
   id: number;
   title: string;
@@ -7,12 +9,28 @@ export interface Project {
   githubUrl: string;
   liveUrl?: string;
   featured: boolean;
+  domain: ProjectDomain;
 }
+
+export const domains: { key: ProjectDomain; label: string; icon: string }[] = [
+  { key: 'cloud', label: 'Cloud', icon: '☁️' },
+  { key: 'data', label: 'Data Analytics', icon: '📊' },
+  { key: 'ai-ml', label: 'AI / ML / CV', icon: '🤖' },
+];
+
+export type SkillDomain = 'cloud' | 'data' | 'ai-ml' | 'soft-skills';
 
 export interface Skill {
   name: string;
   icon: string;
-  category: 'languages' | 'frameworks' | 'tools' | 'databases';
+  category: 'languages' | 'frameworks' | 'tools' | 'databases' | 'soft';
+  domain: SkillDomain;
+}
+
+export interface Course {
+  name: string;
+  icon: string;
+  description: string;
 }
 
 export interface Education {
@@ -24,6 +42,7 @@ export interface Education {
   description: string;
   achievements?: string[];
   gpa?: string;
+  courses?: Course[];
 }
 
 export interface Experience {
@@ -48,103 +67,195 @@ export const personalInfo = {
   title: "Software Developer",
   tagline: "Building elegant solutions to complex problems",
   bio: "I'm a passionate software developer with expertise in full-stack development. I love creating intuitive user experiences and writing clean, maintainable code. When I'm not coding, you can find me exploring new technologies and contributing to open-source projects.",
-  email: "adam@example.com",
-  location: "United States",
+  email: "adamrakcs@gmail.com",
+  location: "Ontario, Canada",
   resumeUrl: "/resume.pdf",
 };
 
 // Skills Data
 export const skills: Skill[] = [
-  // Languages
-  { name: "JavaScript", icon: "🟨", category: "languages" },
-  { name: "TypeScript", icon: "🔷", category: "languages" },
-  { name: "Python", icon: "🐍", category: "languages" },
-  { name: "Java", icon: "☕", category: "languages" },
-  { name: "C++", icon: "⚡", category: "languages" },
-  { name: "HTML/CSS", icon: "🎨", category: "languages" },
+  // Cloud Skills
+  { name: "AWS", icon: "☁️", category: "tools", domain: "cloud" },
+  { name: "Azure", icon: "🔷", category: "tools", domain: "cloud" },
+  { name: "GCP", icon: "🌐", category: "tools", domain: "cloud" },
+  { name: "Docker", icon: "🐳", category: "tools", domain: "cloud" },
+  { name: "Kubernetes", icon: "⚙️", category: "tools", domain: "cloud" },
+  { name: "Terraform", icon: "🏗️", category: "tools", domain: "cloud" },
+  { name: "CI/CD", icon: "🔄", category: "tools", domain: "cloud" },
+  { name: "Linux", icon: "🐧", category: "tools", domain: "cloud" },
+  { name: "Serverless", icon: "⚡", category: "frameworks", domain: "cloud" },
+  { name: "Nginx", icon: "🌿", category: "tools", domain: "cloud" },
 
-  // Frameworks
-  { name: "React", icon: "⚛️", category: "frameworks" },
-  { name: "Node.js", icon: "🟩", category: "frameworks" },
-  { name: "Next.js", icon: "▲", category: "frameworks" },
-  { name: "Express", icon: "🚂", category: "frameworks" },
-  { name: "Django", icon: "🎸", category: "frameworks" },
-  { name: "Tailwind CSS", icon: "💨", category: "frameworks" },
+  // Data Analytics Skills
+  { name: "Python", icon: "🐍", category: "languages", domain: "data" },
+  { name: "SQL", icon: "📊", category: "languages", domain: "data" },
+  { name: "Pandas", icon: "🐼", category: "frameworks", domain: "data" },
+  { name: "NumPy", icon: "🔢", category: "frameworks", domain: "data" },
+  { name: "Matplotlib", icon: "📈", category: "frameworks", domain: "data" },
+  { name: "Plotly", icon: "📉", category: "frameworks", domain: "data" },
+  { name: "Power BI", icon: "📊", category: "tools", domain: "data" },
+  { name: "Tableau", icon: "📋", category: "tools", domain: "data" },
+  { name: "Apache Spark", icon: "✨", category: "frameworks", domain: "data" },
+  { name: "Airflow", icon: "🌬️", category: "tools", domain: "data" },
+  { name: "PostgreSQL", icon: "🐘", category: "databases", domain: "data" },
+  { name: "MongoDB", icon: "🍃", category: "databases", domain: "data" },
 
-  // Tools
-  { name: "Git", icon: "📊", category: "tools" },
-  { name: "Docker", icon: "🐳", category: "tools" },
-  { name: "VS Code", icon: "💻", category: "tools" },
-  { name: "Linux", icon: "🐧", category: "tools" },
-  { name: "AWS", icon: "☁️", category: "tools" },
-  { name: "Figma", icon: "🎯", category: "tools" },
+  // AI/ML/CV Skills
+  { name: "PyTorch", icon: "🔥", category: "frameworks", domain: "ai-ml" },
+  { name: "TensorFlow", icon: "🧠", category: "frameworks", domain: "ai-ml" },
+  { name: "Scikit-learn", icon: "🤖", category: "frameworks", domain: "ai-ml" },
+  { name: "OpenCV", icon: "👁️", category: "frameworks", domain: "ai-ml" },
+  { name: "YOLO", icon: "🎯", category: "frameworks", domain: "ai-ml" },
+  { name: "Keras", icon: "🔶", category: "frameworks", domain: "ai-ml" },
+  { name: "Hugging Face", icon: "🤗", category: "frameworks", domain: "ai-ml" },
+  { name: "LangChain", icon: "🔗", category: "frameworks", domain: "ai-ml" },
+  { name: "CUDA", icon: "💚", category: "tools", domain: "ai-ml" },
+  { name: "Jupyter", icon: "📓", category: "tools", domain: "ai-ml" },
+  { name: "MLflow", icon: "📦", category: "tools", domain: "ai-ml" },
+  { name: "Git", icon: "📂", category: "tools", domain: "ai-ml" },
 
-  // Databases
-  { name: "PostgreSQL", icon: "🐘", category: "databases" },
-  { name: "MongoDB", icon: "🍃", category: "databases" },
-  { name: "Redis", icon: "🔴", category: "databases" },
-  { name: "MySQL", icon: "🐬", category: "databases" },
+  // Soft Skills
+  { name: "Communication", icon: "💬", category: "soft", domain: "soft-skills" },
+  { name: "Problem Solving", icon: "🧩", category: "soft", domain: "soft-skills" },
+  { name: "Team Collaboration", icon: "🤝", category: "soft", domain: "soft-skills" },
+  { name: "Leadership", icon: "👔", category: "soft", domain: "soft-skills" },
+  { name: "Time Management", icon: "⏰", category: "soft", domain: "soft-skills" },
+  { name: "Adaptability", icon: "🔄", category: "soft", domain: "soft-skills" },
+  { name: "Critical Thinking", icon: "💡", category: "soft", domain: "soft-skills" },
+  { name: "Attention to Detail", icon: "🔍", category: "soft", domain: "soft-skills" },
 ];
 
 // Projects Data
 export const projects: Project[] = [
   {
     id: 1,
-    title: "E-Commerce Platform",
-    description: "A full-stack e-commerce platform with user authentication, product management, shopping cart, and payment integration. Built with React and Node.js.",
-    image: "/projects/ecommerce.png",
-    technologies: ["React", "Node.js", "MongoDB", "Stripe"],
-    githubUrl: "https://github.com/username/ecommerce",
-    liveUrl: "https://ecommerce-demo.com",
-    featured: true,
+    title: "Wildlife ML-Ops System",
+    description: "End-to-end machine learning operations pipeline for wildlife monitoring and species classification using computer vision models deployed at scale.",
+    image: "",
+    technologies: ["Python", "PyTorch", "Docker", "AWS", "MLflow"],
+    githubUrl: "https://github.com/username/wildlife-mlops",
+    featured: false,
+    domain: "ai-ml",
   },
   {
     id: 2,
-    title: "Task Management App",
-    description: "A collaborative task management application with real-time updates, drag-and-drop functionality, and team workspaces.",
-    image: "/projects/taskmanager.png",
-    technologies: ["React", "TypeScript", "Firebase", "Tailwind"],
-    githubUrl: "https://github.com/username/taskmanager",
-    liveUrl: "https://taskmanager-demo.com",
-    featured: true,
+    title: "Vector Flow",
+    description: "High-performance vector database and embedding pipeline for semantic search and retrieval-augmented generation applications.",
+    image: "",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "Redis", "LangChain"],
+    githubUrl: "https://github.com/username/vector-flow",
+    featured: false,
+    domain: "ai-ml",
   },
   {
     id: 3,
-    title: "Weather Dashboard",
-    description: "A weather application that displays current conditions and forecasts using external APIs with beautiful data visualizations.",
-    image: "/projects/weather.png",
-    technologies: ["React", "Chart.js", "OpenWeather API"],
-    githubUrl: "https://github.com/username/weather",
-    liveUrl: "https://weather-demo.com",
+    title: "Distributed-Task-Queue-Crawler",
+    description: "Scalable distributed web crawler with task queue management for large-scale data collection and processing across multiple nodes.",
+    image: "",
+    technologies: ["Go", "RabbitMQ", "Redis", "Docker", "Kubernetes"],
+    githubUrl: "https://github.com/username/distributed-task-queue-crawler",
     featured: false,
+    domain: "cloud",
   },
   {
     id: 4,
-    title: "Portfolio Website",
-    description: "This very portfolio website built with React and TypeScript, featuring a dark theme and smooth animations.",
-    image: "/projects/portfolio.png",
-    technologies: ["React", "TypeScript", "Vite", "CSS"],
-    githubUrl: "https://github.com/username/portfolio",
+    title: "NextOpus",
+    description: "Next-generation cloud orchestration platform for managing microservices deployments with automated scaling and monitoring.",
+    image: "",
+    technologies: ["TypeScript", "Next.js", "Node.js", "AWS", "Terraform"],
+    githubUrl: "https://github.com/username/nextopus",
     featured: false,
+    domain: "cloud",
   },
   {
     id: 5,
-    title: "Chat Application",
-    description: "Real-time chat application with private messaging, group chats, and file sharing capabilities.",
-    image: "/projects/chat.png",
-    technologies: ["React", "Socket.io", "Node.js", "PostgreSQL"],
-    githubUrl: "https://github.com/username/chat-app",
-    liveUrl: "https://chat-demo.com",
-    featured: true,
+    title: "Aether",
+    description: "Lightweight cloud-native application framework for building resilient distributed systems with built-in observability.",
+    image: "",
+    technologies: ["Go", "gRPC", "Prometheus", "Grafana", "Docker"],
+    githubUrl: "https://github.com/username/aether",
+    featured: false,
+    domain: "cloud",
   },
   {
     id: 6,
-    title: "Machine Learning API",
-    description: "REST API for image classification using TensorFlow, deployed on AWS with Docker containers.",
-    image: "/projects/ml-api.png",
-    technologies: ["Python", "TensorFlow", "Flask", "Docker"],
-    githubUrl: "https://github.com/username/ml-api",
+    title: "Cloud-Sentinel",
+    description: "Real-time cloud security monitoring and threat detection system with automated incident response capabilities.",
+    image: "",
+    technologies: ["Python", "AWS Lambda", "CloudWatch", "Terraform", "SNS"],
+    githubUrl: "https://github.com/username/cloud-sentinel",
     featured: false,
+    domain: "cloud",
+  },
+  {
+    id: 7,
+    title: "VeloGuard",
+    description: "AI-powered surveillance system for real-time anomaly detection and security monitoring using deep learning models.",
+    image: "",
+    technologies: ["Python", "TensorFlow", "OpenCV", "YOLO", "Flask"],
+    githubUrl: "https://github.com/username/veloguard",
+    featured: false,
+    domain: "ai-ml",
+  },
+  {
+    id: 8,
+    title: "Iris3D",
+    description: "3D computer vision pipeline for depth estimation and point cloud processing with real-time visualization capabilities.",
+    image: "",
+    technologies: ["Python", "PyTorch", "Open3D", "CUDA", "OpenGL"],
+    githubUrl: "https://github.com/username/iris3d",
+    featured: false,
+    domain: "ai-ml",
+  },
+  {
+    id: 9,
+    title: "Aegis-Engine",
+    description: "High-availability infrastructure engine for automated failover, load balancing, and disaster recovery in cloud environments.",
+    image: "",
+    technologies: ["Go", "Kubernetes", "Consul", "Vault", "Terraform"],
+    githubUrl: "https://github.com/username/aegis-engine",
+    featured: false,
+    domain: "cloud",
+  },
+  {
+    id: 10,
+    title: "VantagePoint",
+    description: "Business intelligence dashboard for visualizing complex datasets with interactive charts, drill-down analytics, and report generation.",
+    image: "",
+    technologies: ["Python", "Pandas", "Plotly", "Streamlit", "PostgreSQL"],
+    githubUrl: "https://github.com/username/vantagepoint",
+    featured: false,
+    domain: "data",
+  },
+  {
+    id: 11,
+    title: "SPChain360",
+    description: "Supply chain analytics platform for end-to-end visibility, demand forecasting, and inventory optimization using ML models.",
+    image: "",
+    technologies: ["Python", "Spark", "Airflow", "Tableau", "Snowflake"],
+    githubUrl: "https://github.com/username/spchain360",
+    featured: false,
+    domain: "data",
+  },
+  {
+    id: 12,
+    title: "StrataCompute",
+    description: "Multi-cloud compute orchestration layer for optimizing workload placement and cost management across cloud providers.",
+    image: "",
+    technologies: ["Python", "Terraform", "AWS", "GCP", "Azure"],
+    githubUrl: "https://github.com/username/stratacompute",
+    featured: false,
+    domain: "cloud",
+  },
+  {
+    id: 13,
+    title: "QuantMindAI",
+    description: "Quantitative trading platform powered by machine learning models for market prediction and automated strategy execution.",
+    image: "",
+    technologies: ["Python", "PyTorch", "Pandas", "FastAPI", "Redis"],
+    githubUrl: "https://github.com/username/quantmindai",
+    featured: false,
+    domain: "ai-ml",
   },
 ];
 
@@ -152,29 +263,20 @@ export const projects: Project[] = [
 export const education: Education[] = [
   {
     id: 1,
-    degree: "Bachelor of Science in Computer Science",
-    institution: "University of Technology",
-    location: "City, State",
-    period: "2020 - 2024",
-    description: "Focused on software engineering, algorithms, and data structures. Participated in various coding competitions and hackathons.",
-    achievements: [
-      "Dean's List - All semesters",
-      "1st Place - University Hackathon 2023",
-      "Teaching Assistant for Data Structures course",
-    ],
-    gpa: "3.8/4.0",
-  },
-  {
-    id: 2,
-    degree: "High School Diploma",
-    institution: "Central High School",
-    location: "City, State",
-    period: "2016 - 2020",
-    description: "Advanced coursework in mathematics and computer science. Founded the school's programming club.",
-    achievements: [
-      "Valedictorian",
-      "AP Scholar with Distinction",
-      "National Honor Society",
+    degree: "Bachelor of Arts - Psychology & Computer Science",
+    institution: "Wilfrid Laurier University",
+    location: "Kitchener, Ontario",
+    period: "2021 - 2026",
+    description: "",
+    achievements: [],
+    gpa: "3.2/4.0",
+    courses: [
+      { name: "Class 1", icon: "📚", description: "Introduction to fundamental concepts and theories." },
+      { name: "Class 2", icon: "💻", description: "Hands-on programming and software development." },
+      { name: "Class 3", icon: "🧠", description: "Exploring cognitive processes and behavior." },
+      { name: "Class 4", icon: "📊", description: "Data analysis and statistical methods." },
+      { name: "Class 5", icon: "🔬", description: "Research methodologies and experimental design." },
+      { name: "Class 6", icon: "🤖", description: "Machine learning and artificial intelligence basics." },
     ],
   },
 ];
@@ -183,42 +285,24 @@ export const education: Education[] = [
 export const experiences: Experience[] = [
   {
     id: 1,
-    title: "Software Developer Intern",
-    company: "Tech Company Inc.",
-    location: "Remote",
-    period: "Jun 2023 - Aug 2023",
-    description: "Worked on the frontend team developing new features for the company's main product.",
-    achievements: [
-      "Developed 5 new UI components used across the application",
-      "Improved page load performance by 30%",
-      "Collaborated with design team on UX improvements",
-      "Participated in code reviews and agile ceremonies",
-    ],
+    title: "Computer Vision Researcher",
+    company: "",
+    location: "",
+    period: "Apr 2026 - Aug 2026",
+    description: "",
+    achievements: [],
   },
   {
     id: 2,
-    title: "Freelance Web Developer",
-    company: "Self-Employed",
+    title: "Full Stack Mobile Engineer Intern",
+    company: "Savi Finance",
     location: "Remote",
-    period: "2022 - Present",
-    description: "Building custom websites and web applications for small businesses and startups.",
+    period: "Nov 2025 - Present",
+    description: "",
     achievements: [
-      "Completed 10+ client projects successfully",
-      "Built responsive, SEO-optimized websites",
-      "Managed full project lifecycle from design to deployment",
-    ],
-  },
-  {
-    id: 3,
-    title: "Research Assistant",
-    company: "University Lab",
-    location: "City, State",
-    period: "Sep 2022 - May 2023",
-    description: "Assisted in research projects focused on machine learning applications.",
-    achievements: [
-      "Developed data processing pipelines in Python",
-      "Co-authored a paper submitted to conference",
-      "Presented findings at undergraduate research symposium",
+      "Built a full stack RAG time log tracker pipeline using React Native, Go, and Java",
+      "Created Tableau and Power BI dashboards for product analytics",
+      "Optimized Go microservices, reducing response times by 25%",
     ],
   },
 ];
@@ -242,7 +326,7 @@ export const socialLinks: SocialLink[] = [
   },
   {
     name: "Email",
-    url: "mailto:adam@example.com",
+    url: "mailto:adamrakcs@gmail.com",
     icon: "email",
   },
 ];

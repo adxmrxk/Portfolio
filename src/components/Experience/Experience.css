@@ -29,34 +29,35 @@
 }
 
 .timeline-content {
-  max-width: 400px;
-  padding: 28px;
+  max-width: 380px;
+  padding: 24px;
 }
 
 .timeline-header {
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .timeline-period {
   display: inline-block;
-  padding: 6px 14px;
+  padding: 5px 12px;
   background: var(--accent-glow);
   border-radius: 20px;
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   color: var(--accent);
   font-weight: 500;
 }
 
 .timeline-content h3 {
-  font-size: 1.3rem;
-  margin-bottom: 8px;
+  font-size: 1.2rem;
+  margin-bottom: 7px;
 }
 
 .timeline-company {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 14px;
 }
 
 .company-name {
@@ -66,6 +67,7 @@
 
 .company-location {
   color: var(--text-muted);
+  font-size: 0.85rem;
 }
 
 .company-name::after {
@@ -84,15 +86,15 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .timeline-achievements li {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: 9px;
   color: var(--text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   line-height: 1.5;
 }
 

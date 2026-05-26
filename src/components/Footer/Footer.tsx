@@ -39,7 +39,7 @@ const Footer = () => {
   return (
     <footer className="footer">
       <div className="container">
-        <div className="footer-content">
+        <div className="footer-content" data-aos="fade-up">
           <div className="footer-brand">
             <a href="#home" className="footer-logo">
               <span className="text-gradient">{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>

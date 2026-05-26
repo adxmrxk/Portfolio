@@ -12,13 +12,13 @@ const About = () => {
   return (
     <section id="about" className="section section-alt">
       <div className="container">
-        <div className="section-title">
+        <div className="section-title" data-aos="fade-up">
           <h2>About Me</h2>
           <p>Get to know me better</p>
         </div>
 
         <div className="about-content">
-          <div className="about-image">
+          <div className="about-image" data-aos="fade-right">
             <div className="about-image-wrapper">
               <div className="about-placeholder">
                 <span>{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>
@@ -27,7 +27,7 @@ const About = () => {
             </div>
           </div>
 
-          <div className="about-text">
+          <div className="about-text" data-aos="fade-left">
             <h3>Who I Am</h3>
             <p>{personalInfo.bio}</p>
 
@@ -58,7 +58,7 @@ const About = () => {
 
         <div className="about-stats">
           {stats.map((stat, index) => (
-            <div key={index} className="stat-item">
+            <div key={index} className="stat-item" data-aos="zoom-in" data-aos-delay={index * 100}>
               <span className="stat-value">{stat.value}</span>
               <span className="stat-label">{stat.label}</span>
             </div>

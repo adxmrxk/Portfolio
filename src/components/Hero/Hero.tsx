@@ -11,14 +11,14 @@ const Hero = () => {
 
       <div className="container hero-content">
         <div className="hero-text">
-          <p className="hero-greeting">Hello, I'm</p>
-          <h1 className="hero-name">
+          <p className="hero-greeting" data-aos="fade-up">Hello, I'm</p>
+          <h1 className="hero-name" data-aos="fade-up" data-aos-delay="100">
             <span className="text-gradient">{personalInfo.name}</span>
           </h1>
-          <h2 className="hero-title">{personalInfo.title}</h2>
-          <p className="hero-tagline">{personalInfo.tagline}</p>
+          <h2 className="hero-title" data-aos="fade-up" data-aos-delay="200">{personalInfo.title}</h2>
+          <p className="hero-tagline" data-aos="fade-up" data-aos-delay="300">{personalInfo.tagline}</p>
 
-          <div className="hero-buttons">
+          <div className="hero-buttons" data-aos="fade-up" data-aos-delay="400">
             <a href="#projects" className="btn btn-primary">
               View Projects
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -31,7 +31,7 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual" data-aos="fade-left" data-aos-delay="300">
           <div className="hero-avatar">
             <div className="avatar-placeholder">
               <span>{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>
@@ -42,7 +42,7 @@ const Hero = () => {
         </div>
       </div>
 
-      <div className="scroll-indicator">
+      <div className="scroll-indicator" data-aos="fade-up" data-aos-delay="600">
         <div className="mouse">
           <div className="wheel"></div>
         </div>

@@ -5,17 +5,26 @@ const Projects = () => {
   return (
     <section id="projects" className="section section-alt">
       <div className="container">
-        <div className="section-title">
+        <div className="section-title" data-aos="fade-up">
           <h2>Featured Projects</h2>
-          <p>Some of my recent work</p>
+          <p>A showcase of my work</p>
         </div>
 
         <div className="projects-grid">
-          {projects.map((project) => (
-            <div key={project.id} className={`project-card card ${project.featured ? 'featured' : ''}`}>
+          {projects.map((project, index) => (
+            <div
+              key={project.id}
+              className={`project-card card ${project.featured ? 'featured' : ''}`}
+              data-aos="fade-up"
+              data-aos-delay={index * 100}
+            >
               <div className="project-image">
                 <div className="project-placeholder">
-                  <span>🖼️</span>
+                  <span>
+                    {project.domain === 'cloud' && '☁️'}
+                    {project.domain === 'data' && '📊'}
+                    {project.domain === 'ai-ml' && '🤖'}
+                  </span>
                   <p>{project.title}</p>
                 </div>
                 <div className="project-overlay">
@@ -38,12 +47,12 @@ const Projects = () => {
 
               <div className="project-content">
                 <h3>{project.title}</h3>
-                <p>{project.description}</p>
                 <div className="project-tech">
                   {project.technologies.map((tech) => (
                     <span key={tech} className="tech-tag">{tech}</span>
                   ))}
                 </div>
+                <p>{project.description}</p>
               </div>
             </div>
           ))}
