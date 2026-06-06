@@ -28,10 +28,10 @@ function App() {
       <main>
         <Hero />
         <About />
-        <Skills />
-        <Projects />
         <Education />
         <Experience />
+        <Projects />
+        <Skills />
         <Contact />
       </main>
       <Footer />

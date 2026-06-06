@@ -1,14 +1,26 @@
 import { personalInfo } from '../../data/portfolioData';
+import basketballImg from '../../assets/interests/basketball.jpg';
+import footballImg from '../../assets/interests/football.jpg';
+import weightsImg from '../../assets/interests/weights.jpg';
+import runningImg from '../../assets/interests/running.jpg';
+import natureImg from '../../assets/interests/nature.jpg';
+import cookingImg from '../../assets/interests/cooking.jpg';
+import editingImg from '../../assets/interests/editing.jpg';
+import electronicsImg from '../../assets/interests/electronics.jpg';
 import './About.css';
 
-const About = () => {
-  const stats = [
-    { value: '10+', label: 'Projects Completed' },
-    { value: '3+', label: 'Years Coding' },
-    { value: '5+', label: 'Technologies' },
-    { value: '100%', label: 'Dedication' },
-  ];
+const interests = [
+  { label: 'Basketball', image: basketballImg },
+  { label: 'Football', image: footballImg },
+  { label: 'Lifting Weights', image: weightsImg },
+  { label: 'Running', image: runningImg },
+  { label: 'Nature & Animals', image: natureImg },
+  { label: 'Cooking', image: cookingImg },
+  { label: 'Video Editing', image: editingImg },
+  { label: 'Electronics', image: electronicsImg },
+];
 
+const About = () => {
   return (
     <section id="about" className="section section-alt">
       <div className="container">
@@ -18,27 +30,20 @@ const About = () => {
         </div>
 
         <div className="about-content">
-          <div className="about-image" data-aos="fade-right">
-            <div className="about-image-wrapper">
-              <div className="about-placeholder">
-                <span>{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>
-              </div>
-              <div className="about-decoration"></div>
-            </div>
-          </div>
-
-          <div className="about-text" data-aos="fade-left">
+          <div className="about-text" data-aos="fade-up">
             <h3>Who I Am</h3>
-            <p>{personalInfo.bio}</p>
+            {personalInfo.bio.split('\n\n').map((paragraph, i) => (
+              <p key={i}>{paragraph}</p>
+            ))}
 
             <div className="about-info">
               <div className="info-item">
-                <span className="info-icon">📍</span>
+                <span className="info-label">Location</span>
                 <span>{personalInfo.location}</span>
               </div>
               <div className="info-item">
-                <span className="info-icon">📧</span>
-                <span>{personalInfo.email}</span>
+                <span className="info-label">Email</span>
+                <a href={`mailto:${personalInfo.email}`}>{personalInfo.email}</a>
               </div>
             </div>
 
@@ -56,13 +61,19 @@ const About = () => {
           </div>
         </div>
 
-        <div className="about-stats">
-          {stats.map((stat, index) => (
-            <div key={index} className="stat-item" data-aos="zoom-in" data-aos-delay={index * 100}>
-              <span className="stat-value">{stat.value}</span>
-              <span className="stat-label">{stat.label}</span>
-            </div>
-          ))}
+        <div className="about-interests">
+          <h3 data-aos="fade-up">Beyond the Code</h3>
+          <p className="interests-subtitle" data-aos="fade-up">A few things I love when I'm not at the keyboard</p>
+          <div className="interests-grid">
+            {interests.map((item) => (
+              <figure key={item.label} className="polaroid">
+                <div className="polaroid-photo">
+                  <img src={item.image} alt={item.label} loading="lazy" />
+                </div>
+                <figcaption>{item.label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>

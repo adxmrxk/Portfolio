@@ -22,16 +22,10 @@ const Skills = () => {
 
             return (
               <div key={domain.key} className="domain-section" data-aos="fade-up" data-aos-delay={index * 100}>
-                <div className="domain-header">
-                  <span className="domain-icon">{domain.icon}</span>
-                  <h3>{domain.label}</h3>
-                </div>
+                <h3 className="domain-label">{domain.label}</h3>
                 <div className="skills-list">
                   {domainSkills.map((skill) => (
-                    <div key={skill.name} className="skill-item">
-                      <span className="skill-icon">{skill.icon}</span>
-                      <span className="skill-name">{skill.name}</span>
-                    </div>
+                    <span key={skill.name} className="skill-item">{skill.name}</span>
                   ))}
                 </div>
               </div>

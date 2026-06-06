@@ -1,4 +1,4 @@
-import { personalInfo, navLinks, socialLinks } from '../../data/portfolioData';
+import { personalInfo, socialLinks } from '../../data/portfolioData';
 import './Footer.css';
 
 const Footer = () => {
@@ -38,59 +38,24 @@ const Footer = () => {
 
   return (
     <footer className="footer">
-      <div className="container">
-        <div className="footer-content" data-aos="fade-up">
-          <div className="footer-brand">
-            <a href="#home" className="footer-logo">
-              <span className="text-gradient">{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>
+      <div className="container footer-bar">
+        <p className="footer-copy">&copy; {currentYear} {personalInfo.name}</p>
+
+        <div className="footer-social-links">
+          {socialLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={link.name}
+            >
+              {getSocialIcon(link.icon)}
             </a>
-            <p>{personalInfo.tagline}</p>
-          </div>
-
-          <div className="footer-links">
-            <h4>Quick Links</h4>
-            <ul>
-              {navLinks.slice(0, 4).map((link) => (
-                <li key={link.name}>
-                  <a href={link.href}>{link.name}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-links">
-            <h4>More</h4>
-            <ul>
-              {navLinks.slice(4).map((link) => (
-                <li key={link.name}>
-                  <a href={link.href}>{link.name}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="footer-social">
-            <h4>Connect</h4>
-            <div className="footer-social-links">
-              {socialLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.name}
-                >
-                  {getSocialIcon(link.icon)}
-                </a>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
 
-        <div className="footer-bottom">
-          <p>&copy; {currentYear} {personalInfo.name}. All rights reserved.</p>
-          <p>Built with React & TypeScript</p>
-        </div>
+        <p className="footer-note">Built with React &amp; TypeScript</p>
       </div>
     </footer>
   );

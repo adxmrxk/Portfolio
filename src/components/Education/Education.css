@@ -1,37 +1,54 @@
+.education-entry {
+  max-width: 860px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
 .education-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 24px;
 }
 
 .education-card {
-  padding: 30px;
+  flex: 1 1 100%;
 }
 
-.education-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 20px;
+.education-banner {
+  height: 200px;
+  overflow: hidden;
+  border-radius: 16px;
+  margin-bottom: 24px;
 }
 
-.education-icon {
-  font-size: 2.5rem;
+.education-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 27%;
+  display: block;
 }
 
+/* small uppercase meta label */
 .education-period {
-  padding: 8px 16px;
-  background: var(--bg-secondary);
-  border-radius: 20px;
-  font-size: 0.9rem;
-  color: var(--accent);
-  font-weight: 500;
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
 }
 
 .education-card h3 {
-  font-size: 1.4rem;
-  margin-bottom: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 8px;
   line-height: 1.3;
+  color: var(--text-primary);
 }
 
 .education-institution {
@@ -42,8 +59,7 @@
 }
 
 .institution-name {
-  color: var(--text-primary);
-  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 .institution-location {
@@ -51,42 +67,46 @@
 }
 
 .institution-name::after {
-  content: '•';
+  content: '·';
   margin-left: 8px;
   color: var(--text-muted);
 }
 
 .education-gpa {
-  display: inline-block;
-  padding: 6px 12px;
-  background: var(--accent-glow);
-  border-radius: 6px;
   font-size: 0.9rem;
-  color: var(--accent);
-  margin-bottom: 16px;
+  color: var(--text-muted);
+  margin-bottom: 18px;
 }
 
 .education-gpa strong {
-  color: var(--text-primary);
+  color: var(--text-secondary);
+  font-weight: 600;
 }
 
 .education-description {
   font-size: 0.95rem;
   line-height: 1.7;
+  color: var(--text-secondary);
   margin-bottom: 20px;
 }
 
-.education-achievements h4 {
-  font-size: 1rem;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+/* shared minimal section label */
+.education-achievements h4,
+.courses-section h4,
+.soft-skills-section h4 {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
 }
 
 .education-achievements ul {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 9px;
 }
 
 .education-achievements li {
@@ -94,35 +114,54 @@
   align-items: flex-start;
   gap: 10px;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
 .achievement-bullet {
-  color: var(--accent);
-  font-weight: bold;
+  color: var(--text-muted);
 }
 
-.courses-section {
-  margin-top: 20px;
+.soft-skills-section {
+  margin-top: 22px;
 }
 
-.courses-section h4 {
-  font-size: 1rem;
+.soft-skills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.soft-skill-tag {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.soft-skill-tag:hover {
+  border-color: var(--accent);
   color: var(--text-primary);
-  margin-bottom: 16px;
+}
+
+/* Coursework block — separated by a straight line, no box */
+.courses-section {
+  padding-top: 28px;
+  border-top: 1px solid var(--border);
 }
 
 .courses-carousel {
   overflow: hidden;
   position: relative;
-  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
 }
 
 .courses-track {
   display: flex;
-  gap: 16px;
-  animation: scroll 20s linear infinite;
+  gap: 14px;
+  animation: scroll 24s linear infinite;
   width: max-content;
 }
 
@@ -143,25 +182,26 @@
   flex-shrink: 0;
   width: 200px;
   padding: 16px;
-  background: var(--bg-secondary);
-  border-radius: 12px;
+  background: transparent;
   border: 1px solid var(--border);
-  transition: transform 0.3s ease, border-color 0.3s ease;
+  border-radius: 12px;
+  transition: border-color 0.25s ease;
 }
 
 .course-card:hover {
-  transform: translateY(-4px);
   border-color: var(--accent);
 }
 
 .course-icon {
-  font-size: 1.8rem;
+  font-size: 1.4rem;
   display: block;
   margin-bottom: 10px;
+  opacity: 0.85;
 }
 
 .course-card h5 {
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  font-weight: 600;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
@@ -169,32 +209,16 @@
 .course-card p {
   font-size: 0.8rem;
   color: var(--text-muted);
-  line-height: 1.4;
+  line-height: 1.45;
 }
 
 @media (max-width: 768px) {
-  .education-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .education-card {
-    padding: 24px;
+  .education-banner {
+    height: 160px;
   }
 
   .course-card {
-    width: 160px;
-    padding: 12px;
-  }
-
-  .course-icon {
-    font-size: 1.5rem;
-  }
-
-  .course-card h5 {
-    font-size: 0.85rem;
-  }
-
-  .course-card p {
-    font-size: 0.75rem;
+    width: 168px;
+    padding: 14px;
   }
 }

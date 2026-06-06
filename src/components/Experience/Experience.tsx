@@ -18,37 +18,27 @@ const Experience = () => {
               data-aos={index % 2 === 0 ? 'fade-right' : 'fade-left'}
               data-aos-delay={index * 150}
             >
-              <div className="timeline-content card">
-                <div className="timeline-header">
-                  <span className="timeline-period">{exp.period}</span>
-                </div>
+              <span className="timeline-period">{exp.period}</span>
+              <h3>{exp.title}</h3>
 
-                <h3>{exp.title}</h3>
+              {(exp.company || exp.location) && (
                 <div className="timeline-company">
-                  <span className="company-name">{exp.company}</span>
-                  <span className="company-location">{exp.location}</span>
+                  {exp.company && <span className="company-name">{exp.company}</span>}
+                  {exp.location && <span className="company-location">{exp.location}</span>}
                 </div>
+              )}
 
-                {exp.description && <p className="timeline-description">{exp.description}</p>}
+              {exp.description && <p className="timeline-description">{exp.description}</p>}
 
-                <div className="timeline-achievements">
-                  <ul>
-                    {exp.achievements.map((achievement, i) => (
-                      <li key={i}>
-                        <span className="achievement-bullet">▹</span>
-                        {achievement}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="timeline-marker">
-                <div className="marker-dot"></div>
-              </div>
+              {exp.achievements.length > 0 && (
+                <ul className="timeline-achievements">
+                  {exp.achievements.map((achievement, i) => (
+                    <li key={i}>{achievement}</li>
+                  ))}
+                </ul>
+              )}
             </div>
           ))}
-          <div className="timeline-line"></div>
         </div>
       </div>
     </section>

@@ -43,6 +43,7 @@ export interface Education {
   achievements?: string[];
   gpa?: string;
   courses?: Course[];
+  softSkills?: { name: string; icon: string }[];
 }
 
 export interface Experience {
@@ -66,7 +67,7 @@ export const personalInfo = {
   name: "Adam R",
   title: "Software Developer",
   tagline: "Building elegant solutions to complex problems",
-  bio: "I'm a passionate software developer with expertise in full-stack development. I love creating intuitive user experiences and writing clean, maintainable code. When I'm not coding, you can find me exploring new technologies and contributing to open-source projects.",
+  bio: "I'm a passionate software developer who loves building things and turning ideas into working systems. I'm proficient across multiple areas like full-stack development, data, and machine learning, and I'm currently expanding my skillset to work on my embedded systems and robotics projects. I'm always exploring new technologies and looking for hands-on problems to solve.\n\nOutside of coding, I'm a big sports fan and love playing basketball and football. I spend a lot of my time working out, whether that's lifting weights or going for a run, and I have a real appreciation for nature and animals. When I want to get creative I get into video editing, and I also enjoy cooking healthy meals to fuel everything else I do.",
   email: "adamrakcs@gmail.com",
   location: "Ontario, Canada",
   resumeUrl: "/resume.pdf",
@@ -271,12 +272,30 @@ export const education: Education[] = [
     achievements: [],
     gpa: "3.2/4.0",
     courses: [
-      { name: "Class 1", icon: "📚", description: "Introduction to fundamental concepts and theories." },
-      { name: "Class 2", icon: "💻", description: "Hands-on programming and software development." },
-      { name: "Class 3", icon: "🧠", description: "Exploring cognitive processes and behavior." },
-      { name: "Class 4", icon: "📊", description: "Data analysis and statistical methods." },
-      { name: "Class 5", icon: "🔬", description: "Research methodologies and experimental design." },
-      { name: "Class 6", icon: "🤖", description: "Machine learning and artificial intelligence basics." },
+      { name: "CP264 – Data Structures II", icon: "🌳", description: "Trees, hashing and graph data structures in C." },
+      { name: "CP312 – Algorithm Design & Analysis I", icon: "⚡", description: "Algorithm strategies, complexity analysis and graph search." },
+      { name: "CP468 – Artificial Intelligence", icon: "🤖", description: "Search, reasoning and machine learning fundamentals." },
+      { name: "CP386 – Operating Systems", icon: "🖥️", description: "Scheduling, memory, concurrency and file systems." },
+      { name: "CP213 – Object-Oriented Programming", icon: "☕", description: "OOP fundamentals in Java." },
+      { name: "CP216 – Introduction to Microprocessors", icon: "🔧", description: "Microprocessor architecture and assembly language." },
+      { name: "CP220 – Digital Electronics", icon: "🔌", description: "Digital logic, Boolean algebra and circuits." },
+      { name: "CP317 – Software Engineering", icon: "🛠️", description: "Software process, design, testing and project management." },
+      { name: "CP363 – Database I", icon: "🗄️", description: "Data models, query languages and database design." },
+      { name: "CP214 – Discrete Structures", icon: "🔢", description: "Logic, sets, combinatorics and graph theory." },
+      { name: "MA103 – Calculus I", icon: "📐", description: "Limits, derivatives and integral calculus." },
+      { name: "MA123 – Linear Algebra", icon: "🧮", description: "Matrices, vectors and eigenvalues." },
+    ],
+    softSkills: [
+      { name: "Communication", icon: "💬" },
+      { name: "Time Management", icon: "⏰" },
+      { name: "Research", icon: "🔬" },
+      { name: "Critical Thinking", icon: "💡" },
+      { name: "Organization", icon: "🗂️" },
+      { name: "Teamwork", icon: "🤝" },
+      { name: "Empathy", icon: "❤️" },
+      { name: "Adaptability", icon: "🔄" },
+      { name: "Problem Solving", icon: "🧩" },
+      { name: "Leadership", icon: "👔" },
     ],
   },
 ];
@@ -335,9 +354,9 @@ export const socialLinks: SocialLink[] = [
 export const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
   { name: "Education", href: "#education" },
   { name: "Experience", href: "#experience" },
+  { name: "Projects", href: "#projects" },
+  { name: "Skills", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];

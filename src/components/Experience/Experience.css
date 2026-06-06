@@ -1,68 +1,96 @@
 .timeline {
   position: relative;
-  max-width: 900px;
+  max-width: 860px;
   margin: 0 auto;
 }
 
-.timeline-line {
+/* center vertical rail */
+.timeline::before {
+  content: '';
   position: absolute;
   left: 50%;
-  top: 0;
-  bottom: 0;
-  width: 2px;
+  top: 6px;
+  bottom: 6px;
+  width: 1px;
   background: var(--border);
   transform: translateX(-50%);
 }
 
 .timeline-item {
   position: relative;
-  display: flex;
-  justify-content: flex-end;
-  padding-right: calc(50% + 40px);
-  margin-bottom: 40px;
+  width: 50%;
+  box-sizing: border-box;
+  padding-bottom: 48px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.timeline-item.left {
+  padding-right: 40px;
+  text-align: right;
 }
 
 .timeline-item.right {
-  justify-content: flex-start;
-  padding-right: 0;
-  padding-left: calc(50% + 40px);
+  margin-left: 50%;
+  padding-left: 40px;
+  text-align: left;
 }
 
-.timeline-content {
-  max-width: 380px;
-  padding: 24px;
+/* dot on the center rail */
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
-.timeline-header {
-  margin-bottom: 14px;
+.timeline-item.left::before {
+  right: 0;
+  transform: translateX(50%);
+}
+
+.timeline-item.right::before {
+  left: 0;
+  transform: translateX(-50%);
 }
 
 .timeline-period {
-  display: inline-block;
-  padding: 5px 12px;
-  background: var(--accent-glow);
-  border-radius: 20px;
-  font-size: 0.82rem;
-  color: var(--accent);
-  font-weight: 500;
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
 }
 
-.timeline-content h3 {
-  font-size: 1.2rem;
-  margin-bottom: 7px;
+.timeline-item h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+  color: var(--text-primary);
 }
 
 .timeline-company {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   margin-bottom: 14px;
 }
 
+.timeline-item.left .timeline-company {
+  justify-content: flex-end;
+}
+
 .company-name {
-  color: var(--text-primary);
-  font-weight: 500;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
 }
 
 .company-location {
@@ -70,74 +98,51 @@
   font-size: 0.85rem;
 }
 
-.company-name::after {
-  content: '•';
-  margin-left: 8px;
-  color: var(--text-muted);
-}
-
 .timeline-description {
   font-size: 0.95rem;
-  line-height: 1.6;
-  margin-bottom: 16px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
 }
 
-.timeline-achievements ul {
+.timeline-achievements {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
+  margin: 0;
 }
 
 .timeline-achievements li {
-  display: flex;
-  align-items: flex-start;
-  gap: 9px;
   color: var(--text-secondary);
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.timeline-achievements .achievement-bullet {
-  color: var(--accent);
-  font-weight: bold;
-  flex-shrink: 0;
-}
-
-.timeline-marker {
-  position: absolute;
-  left: 50%;
-  top: 30px;
-  transform: translateX(-50%);
-  z-index: 1;
-}
-
-.marker-dot {
-  width: 16px;
-  height: 16px;
-  background: var(--accent);
-  border-radius: 50%;
-  border: 3px solid var(--bg-secondary);
-  box-shadow: 0 0 0 3px var(--accent-glow);
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {
-  .timeline-line {
-    left: 20px;
+  .timeline::before {
+    left: 4px;
+    transform: none;
   }
 
   .timeline-item,
+  .timeline-item.left,
   .timeline-item.right {
-    padding-left: 60px;
+    width: 100%;
+    margin-left: 0;
+    padding-left: 28px;
     padding-right: 0;
+    text-align: left;
+  }
+
+  .timeline-item.left .timeline-company {
     justify-content: flex-start;
   }
 
-  .timeline-marker {
-    left: 20px;
-  }
-
-  .timeline-content {
-    max-width: 100%;
+  .timeline-item.left::before,
+  .timeline-item.right::before {
+    left: 4px;
+    right: auto;
+    transform: translateX(-50%);
   }
 }

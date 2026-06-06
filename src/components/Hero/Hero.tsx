@@ -30,16 +30,6 @@ const Hero = () => {
             </a>
           </div>
         </div>
-
-        <div className="hero-visual" data-aos="fade-left" data-aos-delay="300">
-          <div className="hero-avatar">
-            <div className="avatar-placeholder">
-              <span>{personalInfo.name.split(' ').map(n => n[0]).join('')}</span>
-            </div>
-            <div className="avatar-ring"></div>
-            <div className="avatar-ring avatar-ring-2"></div>
-          </div>
-        </div>
       </div>
 
       <div className="scroll-indicator" data-aos="fade-up" data-aos-delay="600">
